@@ -27,12 +27,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.example.kotlin_marketplace.ui.theme.KotlinmarketplaceTheme
 
 class MainActivity : ComponentActivity() {
@@ -41,42 +37,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             KotlinmarketplaceTheme {
-                Scaffold(modifier = Modifier
-                               .fillMaxSize()
-                    .background(color = Color.Black),
-
-                    bottomBar = {
-                        Box(
-                            modifier = Modifier
-                                .background(color = Color.White)
-                                .fillMaxWidth()
-                                .height(height = 75.dp)
-                                .border(width = 0.dp, color = Color.Transparent, shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
-                                )
-
-
-                        )
-                        {
-                            Row(
-                                modifier = Modifier.fillMaxSize(),
-                                horizontalArrangement = Arrangement.SpaceAround,
-                                verticalAlignment = Alignment.CenterVertically
-                            ){
-                                Iconbox(Icons.Default.Home)
-                                Iconbox(Icons.Default.Create)
-                                Iconbox(Icons.Default.FavoriteBorder)
-                                Iconbox (Icons.Default.Person)
-                            }
-
-                        }
-
-
-                    }) { innerPadding ->
-                         Column(modifier = Modifier .padding(paddingValues = innerPadding)) {
-
-                         }
-
-
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    Greeting(
+                        name = "Android",
+                        modifier = Modifier.padding(innerPadding)
+                    )
                 }
             }
         }
